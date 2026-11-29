@@ -11,8 +11,8 @@ def parse_input(user_input):
     return cmd, *args
 
 
-def normalize_number(phone_number: str) -> str:
-    """Number validator for 'add' and 'change' functions"""
+def normalize_number(phone_number: str) -> str | None:
+    """Number validator for 'add' and 'change' commands."""
     number_cleaned = re.sub(r"[^\d+]", "", phone_number)
 
     if number_cleaned.startswith("0"):
@@ -21,14 +21,18 @@ def normalize_number(phone_number: str) -> str:
     elif number_cleaned.startswith("380"):
         number_cleaned = f"+{number_cleaned}"
     elif not number_cleaned.startswith("+"):
-        # Without '+' you can't figure out from what country the number is from
+        # Without '+' you can't tell which country the number is from
         return None
 
-    # Ukrainian numbers are 13 characters long (+380 and 9 numbers)
+    # Only digits are allowed after the '+'
+    if not number_cleaned[1:].isdigit():
+        return None
+
+    # Ukrainian numbers are 13 characters long (+380 and 9 digits)
     if number_cleaned.startswith("+380"):
         return number_cleaned if len(number_cleaned) == 13 else None
 
-    # International number: '+' and from 7 to 15 numbers
+    # International number: '+' and from 7 to 15 digits
     if len(number_cleaned) < 8 or len(number_cleaned) > 16:
         return None
     return number_cleaned
