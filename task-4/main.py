@@ -107,7 +107,7 @@ add NAME NUMBER - adds a contact.
 change NAME NUMBER - updates a contact's phone number.
 phone NAME - prints the contact's phone number.
 all - shows all of your contacts.
-hello/hi - prints 'Hello, how can I help?'
+hello/hi - prints 'How can I help you?'
 exit/close - exits out of the program.
 ? - shows the text you're reading right now.
 """
@@ -116,7 +116,7 @@ exit/close - exits out of the program.
         user_input = input("Enter a command: ")
         command, *args = parse_input(user_input)
         if command in ("hello", "hi"):
-            print("Hello, how can I help?\n")
+            print("How can I help you?\n")
         elif command in ("close", "exit"):
             print("Good bye!")
             break
