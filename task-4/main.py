@@ -12,7 +12,7 @@ def parse_input(user_input):
 
 
 def normalize_number(phone_number: str) -> str | None:
-    """Number validator for 'add' and 'change' commands."""
+    """Number normalizer for 'add' and 'change' commands."""
     number_cleaned = re.sub(r"[^\d+]", "", phone_number)
 
     if number_cleaned.startswith("0"):
