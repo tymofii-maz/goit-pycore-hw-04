@@ -41,11 +41,11 @@ def normalize_number(phone_number: str) -> str | None:
 def add_contact(args: list[str], contacts: dict) -> str:
     if len(args) != 2:
         return "Usage: add NAME NUMBER"
-    else:
-        name, phone_number = args
-        number_cleaned = normalize_number(phone_number)
-        if number_cleaned is None:
-            return "Not a valid phone number."
+
+    name, phone_number = args
+    number_cleaned = normalize_number(phone_number)
+    if number_cleaned is None:
+        return "Not a valid phone number."
 
     if name in contacts:
         contacts[name] = number_cleaned
